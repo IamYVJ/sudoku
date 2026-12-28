@@ -45,7 +45,7 @@
 
     const $ = (id) => document.getElementById(id);
     // Phones held sideways get the "turn upright" screen; keep the same as the query in style.css.
-    const SIDEWAYS_PHONE = '(orientation: landscape) and (max-height: 500px) and (pointer: coarse)';
+    const SIDEWAYS_PHONE = '(orientation: landscape) and (min-width: 500px) and (max-height: 500px) and (pointer: coarse)';
     const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const bit = (d) => 1 << (d - 1);
     const label = (d) => E.DIFFICULTIES[d].label;
