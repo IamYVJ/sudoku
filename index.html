@@ -491,6 +491,16 @@
         <p>This game runs in your browser and needs JavaScript to play. Please enable it, and the puzzles will load; once loaded it works offline too.</p>
     </div>
 </noscript>
+<!-- Phones held sideways are too short for the board; style.css shows this only there. -->
+<div class="rotate-note" role="status">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="7" y="2.5" width="10" height="19" rx="2.2"/>
+        <path d="M11 18.5h2"/>
+    </svg>
+    <p class="rotate-title">Turn your phone upright</p>
+    <p class="rotate-sub">Sudoku plays in portrait. Any game in progress is paused.</p>
+</div>
+
 <script src="sudoku.js"></script>
 <script src="script.js"></script>
 
