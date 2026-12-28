@@ -44,6 +44,8 @@
     };
 
     const $ = (id) => document.getElementById(id);
+    // Phones held sideways get the "turn upright" screen; keep the same as the query in style.css.
+    const SIDEWAYS_PHONE = '(orientation: landscape) and (min-width: 500px) and (max-height: 500px) and (pointer: coarse)';
     const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const bit = (d) => 1 << (d - 1);
     const label = (d) => E.DIFFICULTIES[d].label;
@@ -1812,6 +1814,7 @@
     }
 
     function onKeydown(e) {
+        if (state.pauseReasons.has('sideways')) return;
         if (e.defaultPrevented) return;
         if (modalStack.length) {
             if (e.key === 'Escape') { e.preventDefault(); closeModal(modalStack[modalStack.length - 1]); }
@@ -2009,6 +2012,17 @@
             else state.pauseReasons.delete('hidden');
             syncTimer();
         });
+        const sideways = window.matchMedia && window.matchMedia(SIDEWAYS_PHONE);
+        if (sideways) {
+            const onTurn = () => {
+                if (sideways.matches) state.pauseReasons.add('sideways'); else state.pauseReasons.delete('sideways');
+                syncTimer();
+                if (sideways.matches) saveGame();
+            };
+            if (sideways.addEventListener) sideways.addEventListener('change', onTurn);
+            else sideways.addListener(onTurn); // Safari 13
+            onTurn();
+        }
         window.addEventListener('pagehide', saveGame);
         window.addEventListener('popstate', () => { if (state.screen === 'game') showHome(); });
 
